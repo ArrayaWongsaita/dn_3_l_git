@@ -6,4 +6,7 @@ add (d)
 add (g)
 add (f)
 add (e)
+add (i)
+add (h)
+
 add (j)
