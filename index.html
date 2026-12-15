@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Simple Page</title>
+  <style>
+    body {
+      font-family: system-ui, sans-serif;
+      max-width: 600px;
+      margin: 3rem auto;
+      padding: 0 1rem;
+      line-height: 1.6;
+      color: #222;
+    }
+    .marquee {
+      --gap: 2.5rem;
+      display: flex;
+      gap: var(--gap);
+      overflow: hidden;
+      margin-top: 2rem;
+      mask-image: linear-gradient(to right, transparent, #000 10%, #000 90%, transparent);
+    }
+    .marquee-track {
+      display: flex;
+      flex-shrink: 0;
+      gap: var(--gap);
+      animation: marquee 20s linear infinite;
+    }
+    .marquee:hover .marquee-track {
+      animation-play-state: paused;
+    }
+    .marquee-item {
+      flex-shrink: 0;
+      font-size: 1.25rem;
+      font-weight: 600;
+      white-space: nowrap;
+      opacity: 0.75;
+      transition: opacity 0.2s;
+    }
+    .marquee-item:hover {
+      opacity: 1;
+    }
+    @keyframes marquee {
+      to { transform: translateX(calc(-100% - var(--gap))); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .marquee-track { animation: none; }
+    }
+    .intro {
+      color: blue;
+    }
+    button {
+      padding: 0.5rem 1rem;
+      font-size: 1rem;
+      background: red;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Hello, World!</h1>
+  <p class="intro">This is a simple HTML page.</p>
+  <button id="btn">Click me</button>
+  <p id="output"></p>
+
+  <div class="marquee">
+    <div class="marquee-track">
+      <span class="marquee-item">Acme</span>
+      <span class="marquee-item">Globex</span>
+      <span class="marquee-item">Initech</span>
+      <span class="marquee-item">Umbrella</span>
+      <span class="marquee-item">Hooli</span>
+      <span class="marquee-item">Stark</span>
+    </div>
+    <div class="marquee-track" aria-hidden="true">
+      <span class="marquee-item">Acme</span>
+      <span class="marquee-item">Globex</span>
+      <span class="marquee-item">Initech</span>
+      <span class="marquee-item">Umbrella</span>
+      <span class="marquee-item">Hooli</span>
+      <span class="marquee-item">Stark</span>
+    </div>
+  </div>
+
+  <script>
+    let count = 0;
+    document.getElementById("btn").addEventListener("click", () => {
+      count++;
+      document.getElementById("output").textContent = "Clicked " + count + " time(s)";
+    });
+  </script>
+</body>
+</html>
